@@ -1,0 +1,26 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: jp-geocode-agent
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY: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}
+      chat:
+        options:
+          model: gpt-5-chat-latest
+
+    mcp:
+      client:
+        toolcallback:
+          enabled: true
+
+        streamable-http:
+          connections:
+            mapfan:
+              #url: http://localhost:8888
+              #endpoint: /mcp
+              url: http://marionomac-mini.local/mcpLocation
+              endpoint: /mcp
