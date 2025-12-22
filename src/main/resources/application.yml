@@ -1,0 +1,31 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: jp-geocode-agent
+
+  ai:
+    ollama:
+      base-url: http://rpi5.local:11434
+      chat:
+        options:
+          model: llama3.1:8b
+
+    logging:
+      level:
+        org.springframework.ai.tool: DEBUG
+        org.springframework.ai.mcp: DEBUG
+
+    mcp:
+      client:
+        toolcallback:
+          enabled: true
+
+        streamable-http:
+          connections:
+            mapfan:
+              url: http://localhost:8888
+              endpoint: /mcp
+              #url: http://marionomac-mini.local/mcpLocation
+              #endpoint: /mcp
