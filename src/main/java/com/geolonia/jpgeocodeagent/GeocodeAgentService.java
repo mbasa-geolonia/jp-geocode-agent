@@ -94,7 +94,7 @@ public class GeocodeAgentService {
         .user(user)
         .toolCallbacks(mapfanOnly)
         // .toolCallbacks(toolCallbackProvider.getToolCallbacks())
-        // .toolNames("mapfan_search_address")
+        .toolNames("mapfan_search_address")
         .call()
         .content();
   }

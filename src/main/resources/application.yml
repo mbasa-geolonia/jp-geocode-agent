@@ -6,16 +6,30 @@ spring:
     name: jp-geocode-agent
 
   ai:
-    ollama:
-      base-url: http://rpi5.local:11434
-      chat:
-        options:
-          model: llama3.1:8b
+    model:
+      chat: vertexai
+
+    vertex:
+      ai:
+        gemini:
+          credentials-uri: file:///Users/mbasa/.gemini/weather-mcp-server-461705-d7ddf8bd3455.json
+          project-id: weather-mcp-server-461705
+          location: us-central1
+          transport: rest
+          chat:
+            options:
+              model: gemini-2.0-flash
+              # model: gemini-1.5-flash
+              internal-tool-execution-enabled: true
+              # model: gemini-1.5-flash-001
+              # optional: helps when you want JSON back
+              # response-mime-type: application/json
 
     logging:
       level:
         org.springframework.ai.tool: DEBUG
         org.springframework.ai.mcp: DEBUG
+        org.springframework.ai.vertex.ai.gemini: DEBUG
 
     mcp:
       client:
@@ -27,5 +41,5 @@ spring:
             mapfan:
               url: http://localhost:8888
               endpoint: /mcp
-              #url: http://marionomac-mini.local/mcpLocation
-              #endpoint: /mcp
+              # url: http://marionomac-mini.local/mcpLocation
+              # endpoint: /mcp
