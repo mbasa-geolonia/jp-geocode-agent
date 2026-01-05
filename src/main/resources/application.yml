@@ -39,7 +39,7 @@ spring:
         streamable-http:
           connections:
             mapfan:
-              url: http://localhost:8888
+              #url: http://localhost:8888
+              #endpoint: /mcp
+              url: http://marionomac-mini.local/mcpLocation
               endpoint: /mcp
-              # url: http://marionomac-mini.local/mcpLocation
-              # endpoint: /mcp
